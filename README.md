@@ -26,7 +26,8 @@ SIM_ASSETS_DIR=/path/to/assets python main2_collision_free.py
 |---|---|
 | `1`-`9`, `0` | Load scenario 1-10 |
 | `R` | Restart current scenario |
-| `P` / `Space` | Pause |
+| `P` | Pause |
+| `Space` | Toggle autonomous (auto) mode |
 | `+` / `-` | Simulation speed |
 | `M` | Toggle minimap |
 | `F` | Toggle force/debug overlay |
