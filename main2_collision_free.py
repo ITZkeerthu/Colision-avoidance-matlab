@@ -60,16 +60,20 @@ ESPEEDS = {
     'pushcart':(6,15),'animal':(3,10),'ego':(0,125)
 }
 
-GLB_PATHS = {
-    'car': r"D:\sih\assets\car.glb",
-    'animal': r"D:\sih\assets\cow.glb",
-    'pedestrian': r"D:\sih\assets\pedestrian.glb",
-    'pothole_1': r"D:\sih\assets\pothole_detroit.glb",
-    'pothole_2': r"D:\sih\assets\pothole_real.glb",
-    'manhole': r"D:\sih\assets\manhole.glb",
-    'tree': r"D:\sih\assets\tree.glb",
-    'road': r"D:\sih\assets\road.glb",
+# Directory holding the .glb assets. Override with the SIM_ASSETS_DIR
+# environment variable; defaults to the original development location.
+ASSETS_DIR = os.environ.get("SIM_ASSETS_DIR", r"D:\sih\assets")
+_GLB_FILES = {
+    'car': 'car.glb',
+    'animal': 'cow.glb',
+    'pedestrian': 'pedestrian.glb',
+    'pothole_1': 'pothole_detroit.glb',
+    'pothole_2': 'pothole_real.glb',
+    'manhole': 'manhole.glb',
+    'tree': 'tree.glb',
+    'road': 'road.glb',
 }
+GLB_PATHS = {k: os.path.join(ASSETS_DIR, v) for k, v in _GLB_FILES.items()}
 
 # ── 10 SCENARIOS ───────────────────────────────────────────
 SCENARIOS = [
