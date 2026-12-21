@@ -44,5 +44,6 @@ SIM_ASSETS_DIR=/path/to/assets python main2_collision_free.py
 ## Tests
 
 ```bash
+pip install -r requirements.txt pytest
 SDL_VIDEODRIVER=dummy python -m pytest -q
 ```

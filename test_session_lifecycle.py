@@ -82,3 +82,29 @@ if __name__ == "__main__":
                 failed += 1
                 print(f"[FAIL] {name}: {type(exc).__name__}: {exc}")
     sys.exit(1 if failed else 0)
+
+
+def test_get_path_shape_matches_status_after_planning():
+    mb.initialize_planner()
+    mb.set_goal(4700, 400)
+    mb.plan_path(300, 400, 0.0)
+    path = mb.get_path()
+    status = mb.get_planner_status()
+    assert len(path["path_x"]) == len(path["path_y"]) == path["num_waypoints"]
+    assert len(path["static_path_x"]) == len(path["static_path_y"]) == status["static_waypoints"]
+    assert path["num_waypoints"] == status["num_waypoints"]
+    assert 0 <= path["path_idx"] <= max(path["num_waypoints"], 1)
+
+
+def test_get_path_before_any_goal_is_empty():
+    mb.initialize_planner()
+    path = mb.get_path()
+    assert path["num_waypoints"] == 0 and path["path_x"] == [] and path["static_path_x"] == []
+
+
+def test_get_metrics_reports_finite_clearance_when_no_obstacles_seen():
+    mb.initialize_planner()
+    mb.reset_metrics()
+    m = mb.get_metrics()
+    assert m["minimum_clearance"] == -1.0 and m["minimum_clearance_m"] == -1.0
+    assert m["collision_count"] == 0
