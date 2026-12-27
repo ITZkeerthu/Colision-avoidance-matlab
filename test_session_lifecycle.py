@@ -71,6 +71,23 @@ def test_obstacle_type_codes_are_unique():
     assert mb.obstacle_type_codes()["car"] != -1
 
 
+
+def test_pothole_density_is_validated():
+    for bad in (-0.1, float("nan"), float("inf"), 5.0, "lots"):
+        try:
+            mb.initialize_planner("", bad)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"pothole_density={bad!r} must raise ValueError")
+
+
+def test_pothole_density_generates_potholes_within_bounds():
+    assert mb.initialize_planner("", 0.0)["potholes"] == 0
+    n = mb.initialize_planner("", 0.0018)["potholes"]
+    assert 0 < n < 5000
+    mb.initialize_planner()
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in sorted(globals().items()):
