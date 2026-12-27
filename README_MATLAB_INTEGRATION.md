@@ -79,7 +79,7 @@ MATLAB can import it as a module **without opening the Pygame window**.
 
 | Function | Purpose |
 |---|---|
-| `initialize_planner(road_filter, pothole_density)` | builds the **existing** `PathPlanner` with the existing road network |
+| `initialize_planner(road_filter, pothole_density)` | builds the **existing** `PathPlanner` with the existing road network; `pothole_density` is potholes per pixel of road, `0`–`0.05` (default `0` = none, simulator default `0.0018`), otherwise `ValueError` |
 | `set_goal(gx, gy)` | delegates to `PathPlanner.set_goal` |
 | `update_obstacles(obstacles)` | injects ground-truth obstacle states; accepts dicts, `[type, x, y, velocity, heading]` rows, or numeric Simulink type codes (0 = empty slot) |
 | `plan_path(x, y, heading)` | calls the **existing** `PathPlanner.plan()` → `path_x, path_y, num_waypoints, path_length_px/_m, planner_state(_code), replanning_required, replanned_this_call, planning_time` |

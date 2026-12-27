@@ -62,6 +62,9 @@ CODE_TO_TYPE = {v: k for k, v in TYPE_TO_CODE.items()}
 STATE_CODES = {'IDLE': 0, 'CRUISING': 1, 'AVOIDING': 2,
                'EMERGENCY': 3, 'NO_PATH': 4}
 EGO_RADIUS = 23.0                    # same value used by PathPlanner defaults
+# Potholes per pixel of road (simulator default 0.0018). Anything far above
+# that fills the roads with hundreds of thousands of obstacles and stalls A*.
+MAX_POTHOLE_DENSITY = 0.05
 
 
 def _finite(name: str, *values) -> tuple:
@@ -390,6 +393,13 @@ _SESSION = _PlannerSession()
 
 
 def initialize_planner(road_filter: str = "", pothole_density: float = 0.0):
+    """(Re)build the planner. ``pothole_density`` is potholes per pixel of
+    road, 0 <= density <= MAX_POTHOLE_DENSITY (ValueError otherwise)."""
+    (pothole_density,) = _finite('pothole_density', pothole_density)
+    if not 0.0 <= pothole_density <= MAX_POTHOLE_DENSITY:
+        raise ValueError(
+            f'pothole_density must be between 0 and {MAX_POTHOLE_DENSITY}, '
+            f'got {pothole_density}')
     return _SESSION.init(road_filter, pothole_density)
 
 
