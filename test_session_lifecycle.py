@@ -88,18 +88,6 @@ def test_pothole_density_generates_potholes_within_bounds():
     assert 0 < n < 5000
     mb.initialize_planner()
 
-if __name__ == "__main__":
-    failed = 0
-    for name, fn in sorted(globals().items()):
-        if name.startswith("test_") and callable(fn):
-            try:
-                fn()
-                print(f"[PASS] {name}")
-            except Exception as exc:  # noqa: BLE001
-                failed += 1
-                print(f"[FAIL] {name}: {type(exc).__name__}: {exc}")
-    sys.exit(1 if failed else 0)
-
 
 def test_get_path_shape_matches_status_after_planning():
     mb.initialize_planner()
@@ -125,3 +113,16 @@ def test_get_metrics_reports_finite_clearance_when_no_obstacles_seen():
     m = mb.get_metrics()
     assert m["minimum_clearance"] == -1.0 and m["minimum_clearance_m"] == -1.0
     assert m["collision_count"] == 0
+
+
+if __name__ == "__main__":
+    failed = 0
+    for name, fn in sorted(globals().items()):
+        if name.startswith("test_") and callable(fn):
+            try:
+                fn()
+                print(f"[PASS] {name}")
+            except Exception as exc:  # noqa: BLE001
+                failed += 1
+                print(f"[FAIL] {name}: {type(exc).__name__}: {exc}")
+    sys.exit(1 if failed else 0)
